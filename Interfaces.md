@@ -10,13 +10,13 @@ Returns the same as the `.asNumber` property.
 # Expression
 ## `.expressionType`
 String value that indicates which specific kind of expression this is:
-* `'numberLiteral'`: implements interface [Expression.NumberLiteral](#Expression.NumberLiteral).
-* `'stringLiteral'`: implements interface [Expression.StringLiteral](#Expression.StringLiteral).
-* `'sequence'`: implements interface [Expression.Sequence](#Expression.Sequence).
-* `'op'`: implements interface [Expression.Op](#Expression.Op).
-* `'call'`: implements interface [Expression.Call](#Expression.Call).
-* `'methodCall'`: implements interface [Expression.Call.Method](#Expression.Call.Method).
-* `'scoopBlock'`: implements interface [Expression.ScoopBlock](#Expression.ScoopBlock).
+* `'numberLiteral'`: implements interface [Expression.NumberLiteral](#expressionnumberLiteral).
+* `'stringLiteral'`: implements interface [Expression.StringLiteral](#expressionstringLiteral).
+* `'sequence'`: implements interface [Expression.Sequence](#expressionsequence).
+* `'op'`: implements interface [Expression.Op](#expressionop).
+* `'call'`: implements interface [Expression.Call](#expressioncall).
+* `'methodCall'`: implements interface [Expression.Call.Method](#expressioncallmethod).
+* `'scoopBlock'`: implements interface [Expression.ScoopBlock](#expressionscoopblock).
 # Expression.NumberLiteral
 ## `.asLiteralString`
 Literal string representation of the number. May be any form allowable by ECMAScript 2015 strict mode (i.e. including octal with a `0o` prefix, but not with leading `0`). May include a single `-` negating prefix, but there must be no whitespace after it, and `+` is **not** a valid prefix. May also be `NaN`, `Infinity` or `-Infinity`.
