@@ -13,8 +13,8 @@ Returns the same as the `.asNumber` property.
 * `stringLiteral`: See String Literal.
 * `sequence`: See Sequence.
 * `op`: See Operation.
-* `call`: See [[Expression.Call|#Expression.Call]].
-* `methodCall`: See [[Expression.Call.Method|#Expression.Call.Method]].
+* `call`: See [Expression.Call](#Expression.Call).
+* `methodCall`: See [Expression.Call.Method](#Expression.Call.Method).
 * `scoopBlock`: See Scoop Block.
 # Expression.NumberLiteral
 ## `.asLiteralString`
