@@ -11,7 +11,7 @@ Returns the same as the `.asNumber` property.
 ## `.expressionType`
 String value that indicates which specific kind of expression this is:
 * `'numberLiteral'`: implements interface [Expression.NumberLiteral](#expressionnumberliteral).
-* `'stringLiteral'`: implements interface [Expression.StringLiteral](#expressionstringLiteral).
+* `'stringLiteral'`: implements interface [Expression.StringLiteral](#expressionstringliteral).
 * `'sequence'`: implements interface [Expression.Sequence](#expressionsequence).
 * `'op'`: implements interface [Expression.Op](#expressionop).
 * `'call'`: implements interface [Expression.Call](#expressioncall).
