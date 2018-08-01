@@ -13,6 +13,8 @@ Returns the same as the `.asNumber` property.
 * `stringLiteral`: See String Literal.
 * `sequence`: See Sequence.
 * `op`: See Operation.
+* `call`: See [[Expression.Call|#Expression.Call]].
+* `methodCall`: See [[Expression.Call.Method|#Expression.Call.Method]].
 * `scoopBlock`: See Scoop Block.
 # Expression.NumberLiteral
 ## `.asLiteralString`
@@ -24,3 +26,11 @@ If the number is an integer in the range of 64-bit integers, this must be someth
 # Expression.StringLiteral
 ## `.asText`
 The text content as a JavaScript string.
+# Expression.Call
+## `.target`
+The Expression being called upon.
+## `.arguments`
+An Array of Expressions.
+# Expression.Call.Method
+## `.methodName`
+The method name as a string.
