@@ -4,3 +4,9 @@ A **Blobbable** value is one which can be used in the `blobParts` array paramete
 * `blobbable instanceof ArrayBuffer`
 * `ArrayBuffer.isView(blobbable)` _(so `Uint8Array`, `DataView` etc.)_
 * `blobbable instanceof Blob`
+
+# Series<T>
+* If `series[Symbol.for('as<T>Series')] === 'self'`,  then `series` is treated as a series containing one element, itself.
+* If `typeof series[Symbol.for('as<T>Series')] === 'function'`, `series` is replaced with `series[Symbol.for('as<T>Series')]()`.
+* If `typeof series[Symbol.iterator] === 'function'`, `series` is assumed to be an iterable of `T`.
+* If `typeof series[Symbol.asyncIterator] === 'function'`, `series` is assumed to be an async iterable of `T`.
