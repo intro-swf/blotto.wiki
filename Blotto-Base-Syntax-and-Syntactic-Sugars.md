@@ -1,5 +1,5 @@
 
-The Blotto **base syntax** is a simplified subset of the full syntax with all [syntactic sugar](https://en.wikipedia.org/wiki/Syntactic_sugar) removed.
+The Blotto **base syntax** is a simplified subset of the full syntax with all [syntactic sugar](https://en.wikipedia.org/wiki/Syntactic_sugar) removed. This means that all valid Blotto code can be converted to equivalent base syntax, but the result is likely to be more verbose and less readable.
 
 The grammar of base syntax looks something like this:
 
@@ -26,3 +26,21 @@ indexer <- '[' expr ']'
 
 call <- '(' ( expr ( ',' expr )* )? ')'
 ```
+
+### Sugar: Unbackticked Literals
+
+| Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
+| `word` | `` `word` ``
+| `3.45` | `` `3.45` ``
+| `0ULL` | `` ULL`0` ``
+| `10 percent` | `` percent`10` ``
+
+A word that is not followed by a backtick `` ` `` or an opening curly brace `{` is treated as a literal containing that word.
+
+A valid JavaScript number _(more specifically, a valid ECMAScript 2015 number literal under strict mode &mdash; so the `0o` prefix for octal is valid, but the old-style single zero prefix is not)_ is also treated as a literal of itself.
+
+If an unbackticked number literal is *followed* by a word (with or without space in between) then this word is treated as the *prefix* for the literal.
+
+
+
