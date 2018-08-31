@@ -64,3 +64,10 @@ scoop_block <- ( name+ scoop+ )+
 | `{obj} instanceof {Class}` | `instanceof {obj} {Class}` |
 
 If a scoop block begins with a scoop, it must be followed by a word and then a second scoop. (It is invalid to have any further scoops/words immediately after this.) This is treated the same as if the name came first.
+
+Grammar modification:
+```
+scoop_block <- scoop_infix | ( name+ scoop+ )+
+
+scoop_infix <- scoop word scoop
+```
