@@ -20,9 +20,9 @@ literal <- word? backticked
 
 scoop_block <- word scoop+
 
-member <- `.` backticked
+member <- '.' backticked
 
-indexer <- `[` expr `]`
+indexer <- '[' expr ']'
 
-call <- `(` ( expr ( ',' expr )* )? `)`
+call <- '(' ( expr ( ',' expr )* )? ')'
 ```
