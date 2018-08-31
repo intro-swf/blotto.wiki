@@ -75,3 +75,14 @@ scoop_block <- scoop_infix | ( name+ scoop+ )+
 
 scoop_infix <- scoop word scoop
 ```
+
+### Sugar: Symbol Operators
+
+| Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
+| `a + b * c` | `` `+`(`a`, `*`(`b`, `c`)) `` |
+| `x = 10;` | `` `=`(`x`, `10`); `` |
+| `x++;` | `` `()++`(`x`); `` |
+| `++x;` | `` `++()`(`x`); `` |
+
+Blotto's full syntax supports the same set of **symbol-based** operators as JavaScript, with the same precedence and associativity rules. These are treated as calls where the operator symbol is used as the function name, and the operands as parameters. Differentiating unary from binary operators is intended to be handled by checking the number of parameters. In cases where this is ambiguous like the prefix/suffix increment/decrement operators, empty parentheses `()` are used as a placeholder.
