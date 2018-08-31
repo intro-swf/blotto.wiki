@@ -45,6 +45,7 @@ If an unbackticked number literal is *followed* by a word (with or without space
 ### Sugar: Transparent Final Scoop
 
 | Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
 | if {a < b} {c = -1} else if {a > b} {c = 1} else {c = 0}; | if {a < b} {c = -1} {else if {a > b} {c = 1} else {c = 0}}; |
 | static fn {a, b, c} {return (a*b+c)}; | static {fn {a, b, c} {return (a*b+c)}}; |
 
