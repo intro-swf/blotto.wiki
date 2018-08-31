@@ -46,8 +46,16 @@ If an unbackticked number literal is *followed* by a word (with or without space
 
 | Syntactic Sugar | Equivalent Base Syntax |
 | --- | --- |
-| if {a < b} {c = -1} else if {a > b} {c = 1} else {c = 0}; | if {a < b} {c = -1} {else if {a > b} {c = 1} else {c = 0}}; |
-| static fn {a, b, c} {return (a*b+c)}; | static {fn {a, b, c} {return (a*b+c)}}; |
+| ```if {a < b} {
+  c = -1;
+}
+else if {a > b} {
+  c = 1;
+}
+else {
+  c = 0;
+};``` | `if {a < b} {c = -1} {else if {a > b} {c = 1} else {c = 0}};` |
+| `static fn {a, b, c} {return (a*b+c)};` | `static {fn {a, b, c} {return (a*b+c)}};` |
 
 Instead of one name followed by one or more scoops, it is valid to have a name followed by a mix of scoops and names ending with a final scoop. This is treated as though everything from the second name up to and including the final scoop is enclosed inside a scoop.
 
