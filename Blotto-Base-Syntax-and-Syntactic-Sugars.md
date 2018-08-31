@@ -40,10 +40,11 @@ A word that is not followed by a backtick `` ` `` or an opening curly brace `{` 
 
 A valid JavaScript number _(more specifically, a valid ECMAScript 2015 number literal under strict mode &mdash; so, the `0o` prefix for octal **is** valid, but **not** the old-style single zero prefix)_ is also treated as a literal of itself.
 
-If an unbackticked number literal is *followed* by a suffix word then this word is treated as the *prefix* for the literal. If there is whitespace between them, then any word can be used as the suffix. If there is no whitespace, there are additional restrictions on what the suffix can be:
+If an unbackticked number literal is *followed* by a suffix word then this word is treated as the *prefix* for the literal. If there is whitespace between them, then any word can be used as the suffix. If there is no whitespace, there are additional special restrictions on what the suffix can be:
 
- - No ASCII-range digit characters (0-9) are allowed in an immediate suffix word
- - An immediate suffix that begins with any of the letters a-f/A-F cannot be applied to a hexadecimal literal, and must in any case be followed by at least one character that is not any of those letters (so for example `1e` is invalid, but `1em` is OK).
+ - No ASCII-range digit characters (0-9) are allowed anywhere in an immediate suffix word
+ - There must be at least one character that is not any of the letters a-f/A-F, not including an x/X if that is the first character
+ - If the literal was hexadecimal, then naturally the first character cannot be a-f/A-F
 
 ### Sugar: Transparent Final Scoop
 
