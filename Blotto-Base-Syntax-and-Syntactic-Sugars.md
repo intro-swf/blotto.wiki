@@ -42,5 +42,11 @@ A valid JavaScript number _(more specifically, a valid ECMAScript 2015 number li
 
 If an unbackticked number literal is *followed* by a word (with or without space in between) then this word is treated as the *prefix* for the literal.
 
+### Sugar: Infix Scoop Block
 
+| Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
+| `{haystack} contains {needle}` | `contains {haystack} {needle}` |
+| `{obj} instanceof {Class}` | `instanceof {obj} {Class}` |
 
+If a scoop block begins with a scoop, it must be followed by a word and then a second scoop. (It is invalid to have any further scoops/words immediately after this.) This is treated the same as if the name came first.
