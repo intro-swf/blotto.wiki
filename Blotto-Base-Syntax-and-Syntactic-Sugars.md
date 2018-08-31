@@ -38,7 +38,7 @@ call <- '(' ( expr ( ',' expr )* )? ')'
 
 A word that is not followed by a backtick `` ` `` or an opening curly brace `{` is treated as a literal containing that word.
 
-A valid JavaScript number _(more specifically, a valid ECMAScript 2015 number literal under strict mode &mdash; so the `0o` prefix for octal is valid, but the old-style single zero prefix is not)_ is also treated as a literal of itself.
+A valid JavaScript number _(more specifically, a valid ECMAScript 2015 number literal under strict mode &mdash; so, the `0o` prefix for octal **is** valid, but **not** the old-style single zero prefix)_ is also treated as a literal of itself.
 
 If an unbackticked number literal is *followed* by a word (with or without space in between) then this word is treated as the *prefix* for the literal.
 
