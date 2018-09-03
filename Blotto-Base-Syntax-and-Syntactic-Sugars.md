@@ -46,9 +46,10 @@ If an unbackticked number literal is *followed* by a suffix word then this word 
 Instead of one name followed by one or more scoops, it is valid for a scoop block to begin with a name followed by a mix of scoops and names, ending with a final scoop. This is treated as though everything from the second name up to and including the final scoop is enclosed inside a scoop.
 
 Grammar modification:
-```
-scoop_block <- ( name+ scoop+ )+
-```
+
+| | |
+| ---: | :--- |
+| **scoop_block** | ( **name**+ **scoop**+ )+
 
 ### Sugar: Infix Scoop Block
 
@@ -60,11 +61,11 @@ scoop_block <- ( name+ scoop+ )+
 If a scoop block begins with a scoop, it must be followed by a word and then a second scoop. (It is invalid to have any further scoops/words immediately after this.) This is treated the same as if the name came first.
 
 Grammar modification:
-```
-scoop_block <- scoop_infix | ( name+ scoop+ )+
 
-scoop_infix <- scoop word scoop
-```
+| | |
+| ---: | :--- |
+| **scoop_block** | **scoop_infix** \| ( _previous definition of **scoop_block**_ )
+| **scoop_infix** | **scoop** **word** **scoop** |
 
 ### Sugar: Symbol Operators
 
