@@ -50,7 +50,7 @@ Grammar modification:
 
 | | |
 | ---: | :--- |
-| **member** | `.` ( **name** \| **unbackticked ) |
+| **member** | `.` ( **name** \| **backticked** ) |
 
 ### Sugar: Transparent Final Scoop
 
