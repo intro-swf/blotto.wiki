@@ -10,7 +10,7 @@ The grammar of base syntax looks something like this:
 | **word** | (?!`[0-9]`) ( `[A-Za-z0-9_$@]` \| `[^\x00-\x7F]` )+ |
 | **backticked** | `` ` `` ( ``[^`]``+ \| ``` `` ``` )* `` ` `` |
 | **scoop** | `{` ( ``[^{}`]``+ \| **backticked** \| **scoop** )* `}` |
-| **sequence** | ( **expr** (`;` **expr**)* `;`? )? |
+| **sequence** | ( **expr** (`;` **expr**)* )? |
 | **expr** | ( **parenthesized** \| **literal** \| **scoop_block** ) ( **member** \| **indexer** \| **call** )* |
 | **parenthesized** | `(` **sequence** `)` |
 | **literal** | **word**? **backticked** |
@@ -38,6 +38,20 @@ If an unbackticked number literal is *followed* by a suffix word then this word 
  - There must be at least one character that is not any of the letters a-f/A-F, not including an x/X if that is the first character
  - If the literal was hexadecimal, then naturally the first character cannot be a-f/A-F
 
+### Sugar: Trailing Semicolon
+
+| Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
+| `a`(); `b`(); | `a`(); `b`() |
+
+In base syntax, the semicolon is only a separator between expressions in a sequence. In full syntax, an extra semicolon can optionally be added to the final expression as well.
+
+Grammar modification:
+
+| | |
+| --- | --- |
+| **sequence** | ( **expr** (`;` **expr**)* `;`? )? |
+
 ### Sugar: Unbackticked Member Name
 
 | Syntactic Sugar | Equivalent Base Syntax |
@@ -56,8 +70,8 @@ Grammar modification:
 
 | Syntactic Sugar | Equivalent Base Syntax |
 | --- | --- |
-| `if {a < b} {c = 0} else {c = 1};` | `if {a < b} {c = 0} {else {c = 1}};` |
-| `static fn {a, b, c} {return (a*b+c)};` | `static {fn {a, b, c} {return (a*b+c)}};` |
+| `if {a < b} {c = 0} else {c = 1}` | `if {a < b} {c = 0} {else {c = 1}}` |
+| `static fn {a, b, c} {return (a*b+c)}` | `static {fn {a, b, c} {return (a*b+c)}}` |
 
 Instead of one name followed by one or more scoops, it is valid for a scoop block to begin with a name followed by a mix of scoops and names, ending with a final scoop. This is treated as though everything from the second name up to and including the final scoop is nested inside an extra scoop.
 
@@ -80,16 +94,16 @@ Grammar modification:
 
 | | |
 | ---: | :--- |
-| **scoop_block** | **scoop_infix** \| ( _previous definition of **scoop_block**_ )
+| **scoop_block** | **scoop_infix** \| ( _previous definition of scoop_block_ )
 | **scoop_infix** | **scoop** **word** **scoop** |
 
 ### Sugar: Symbol Operators
 
 | Syntactic Sugar | Equivalent Base Syntax |
 | --- | --- |
-| `a + b * c` | `` `+`(`a`, `*`(`b`, `c`)) `` |
-| `x = 10;` | `` `=`(`x`, `10`); `` |
-| `x++;` | `` `()++`(`x`); `` |
-| `++x;` | `` `++()`(`x`); `` |
+| `` `a` + `b` * `c` `` | `` `+`(`a`, `*`(`b`, `c`)) `` |
+| `` `x` = `10` `` | `` `=`(`x`, `10`) `` |
+| `` `x`++ `` | `` `()++`(`x`) `` |
+| `` ++`x` `` | `` `++()`(`x`) `` |
 
 Blotto's full syntax supports the same set of **symbol-based** operators as JavaScript, with the same precedence and associativity rules. These are treated as calls where the operator symbol is used as the function name, and the operands as parameters. Differentiating unary from binary operators is intended to be handled by checking the number of parameters. In cases where this is ambiguous, such as the prefix/suffix increment/decrement operators, a pair of empty parentheses `()` are to be used as a placeholder to indicate operand position.
