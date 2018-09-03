@@ -36,6 +36,20 @@ If an unbackticked number literal is *followed* by a suffix word then this word 
  - There must be at least one character that is not any of the letters a-f/A-F, not including an x/X if that is the first character
  - If the literal was hexadecimal, then naturally the first character cannot be a-f/A-F
 
+### Sugar: Unbackticked Member Name
+
+| Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
+| `().b` | `` ().`b` `` |
+
+Full syntax allows an unbackticked word to be used for a member name.
+
+Grammar modification:
+
+| | |
+| ---: | :--- |
+| **member** | `.` ( **name** \| **unbackticked ) |
+
 ### Sugar: Transparent Final Scoop
 
 | Syntactic Sugar | Equivalent Base Syntax |
