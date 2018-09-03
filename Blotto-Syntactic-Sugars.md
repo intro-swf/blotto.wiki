@@ -1,5 +1,7 @@
 
-The Blotto **base syntax** is a simplified subset of the full syntax with all [syntactic sugar](https://en.wikipedia.org/wiki/Syntactic_sugar) removed. This means that all valid Blotto code can be converted to equivalent base syntax, but the result is likely to be more verbose and less readable.
+## Base Syntax
+
+The Blotto **Base Syntax** is a simplified subset of the full syntax with all [syntactic sugar](https://en.wikipedia.org/wiki/Syntactic_sugar) removed. This means that any valid Blotto code can always be converted to equivalent base syntax, but the result is likely to be more verbose and less readable.
 
 The grammar of base syntax looks something like this:
 
