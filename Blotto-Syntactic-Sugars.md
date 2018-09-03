@@ -58,13 +58,13 @@ If an unbackticked number literal is *followed* by a suffix word then this word 
 | --- | --- |
 | `().b` | `` ().`b` `` |
 
-Full syntax allows an unbackticked word to be used for a member name.
+Full syntax allows an unbackticked word to be used as a member name.
 
 Grammar modification:
 
 | | |
 | ---: | :--- |
-| **member** | `.` ( **name** \| **backticked** ) |
+| **member** | `.` ( **word** \| **backticked** ) |
 
 ### Sugar: Transparent Final Scoop
 
