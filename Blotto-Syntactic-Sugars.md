@@ -23,7 +23,7 @@ The grammar of base syntax looks something like this:
 
 | Syntactic Sugar | Equivalent Base Syntax |
 | --- | --- |
-| `a`(); `b`(); | `a`(); `b`() |
+| `` `a`(); `b`(); `` | `` `a`(); `b`() `` |
 
 In base syntax, the semicolon is only a separator between expressions in a sequence. In full syntax, an extra semicolon can optionally be added to the final expression as well.
 
