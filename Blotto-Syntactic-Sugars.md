@@ -19,6 +19,20 @@ The grammar of base syntax looks something like this:
 | **indexer** | `[` **expr** `]` |
 | **call** | `(` ( **expr** ( `,` **expr** )* )? `)` |
 
+### Sugar: Trailing Semicolon
+
+| Syntactic Sugar | Equivalent Base Syntax |
+| --- | --- |
+| `a`(); `b`(); | `a`(); `b`() |
+
+In base syntax, the semicolon is only a separator between expressions in a sequence. In full syntax, an extra semicolon can optionally be added to the final expression as well.
+
+Grammar modification:
+
+| | |
+| --- | --- |
+| **sequence** | ( **expr** (`;` **expr**)* `;`? )? |
+
 ### Sugar: Unbackticked Literals
 
 | Syntactic Sugar | Equivalent Base Syntax |
@@ -37,20 +51,6 @@ If an unbackticked number literal is *followed* by a suffix word then this word 
  - No ASCII-range digit characters (0-9) are allowed anywhere in an immediate suffix word
  - There must be at least one character that is not any of the letters a-f/A-F, not including an x/X if that is the first character
  - If the literal was hexadecimal, then naturally the first character cannot be a-f/A-F
-
-### Sugar: Trailing Semicolon
-
-| Syntactic Sugar | Equivalent Base Syntax |
-| --- | --- |
-| `a`(); `b`(); | `a`(); `b`() |
-
-In base syntax, the semicolon is only a separator between expressions in a sequence. In full syntax, an extra semicolon can optionally be added to the final expression as well.
-
-Grammar modification:
-
-| | |
-| --- | --- |
-| **sequence** | ( **expr** (`;` **expr**)* `;`? )? |
 
 ### Sugar: Unbackticked Member Name
 
