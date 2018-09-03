@@ -21,7 +21,7 @@ The grammar of base syntax looks something like this:
 
 ### Sugar: Trailing Semicolon
 
-| Syntactic Sugar | Equivalent Base Syntax |
+| Full Syntax | Equivalent Base Syntax |
 | --- | --- |
 | `` `a`(); `b`(); `` | `` `a`(); `b`() `` |
 
@@ -35,7 +35,7 @@ Grammar modification:
 
 ### Sugar: Unbackticked Literals
 
-| Syntactic Sugar | Equivalent Base Syntax |
+| Full Syntax | Equivalent Base Syntax |
 | --- | --- |
 | `word` | `` `word` ``
 | `3.45` | `` `3.45` ``
@@ -54,7 +54,7 @@ If an unbackticked number literal is *followed* by a suffix word then this word 
 
 ### Sugar: Unbackticked Member Name
 
-| Syntactic Sugar | Equivalent Base Syntax |
+| Full Syntax | Equivalent Base Syntax |
 | --- | --- |
 | `().b` | `` ().`b` `` |
 
@@ -68,7 +68,7 @@ Grammar modification:
 
 ### Sugar: Transparent Final Scoop
 
-| Syntactic Sugar | Equivalent Base Syntax |
+| Full Syntax | Equivalent Base Syntax |
 | --- | --- |
 | `if {a < b} {c = 0} else {c = 1}` | `if {a < b} {c = 0} {else {c = 1}}` |
 | `static fn {a, b, c} {return (a*b+c)}` | `static {fn {a, b, c} {return (a*b+c)}}` |
@@ -83,7 +83,7 @@ Grammar modification:
 
 ### Sugar: Infix Scoop Block
 
-| Syntactic Sugar | Equivalent Base Syntax |
+| Full Syntax | Equivalent Base Syntax |
 | --- | --- |
 | `{haystack} contains {needle}` | `contains {haystack} {needle}` |
 | `{obj} instanceof {Class}` | `instanceof {obj} {Class}` |
@@ -99,7 +99,7 @@ Grammar modification:
 
 ### Sugar: Symbol Operators
 
-| Syntactic Sugar | Equivalent Base Syntax |
+| Full Syntax | Equivalent Base Syntax |
 | --- | --- |
 | `` `a` + `b` * `c` `` | `` `+`(`a`, `*`(`b`, `c`)) `` |
 | `` `x` = `10` `` | `` `=`(`x`, `10`) `` |
